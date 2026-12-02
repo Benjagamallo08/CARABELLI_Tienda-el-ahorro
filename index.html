@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda El Ahorro - Sistema de ventas</title>
+  <!-- Alumno/a: TU NOMBRE Y APELLIDO - 7mo 5ta - EET N°1 Coronel Brandsen -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Tienda El Ahorro</h1>
+    <p>Sistema de ventas · Coronel Brandsen</p>
+  </header>
+
+  <main>
+    <div id="mensaje" class="alerta oculto" role="status"></div>
+
+    <!-- SECCION 1: registro de productos -->
+    <section id="seccion-registro">
+      <h2>Registrar producto</h2>
+      <form id="form-producto" novalidate>
+        <label for="nombre">Nombre
+          <input type="text" id="nombre" placeholder="Ej: Yerba 1 kg">
+        </label>
+        <label for="precio">Precio unitario ($)
+          <input type="number" id="precio" min="0" step="0.01">
+        </label>
+        <label for="stock">Stock disponible
+          <input type="number" id="stock" min="0" step="1">
+        </label>
+        <label for="categoria">Categoría
+          <select id="categoria">
+            <option value="">Elegí una categoría</option>
+            <option value="Almacén">Almacén</option>
+            <option value="Bebidas">Bebidas</option>
+            <option value="Lácteos">Lácteos</option>
+            <option value="Limpieza">Limpieza</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </label>
+        <label for="descripcion">Descripción (opcional)
+          <input type="text" id="descripcion" placeholder="Marca, tamaño, etc.">
+        </label>
+        <button type="submit" id="btn-agregar" class="btn btn-azul">Guardar producto</button>
+      </form>
+    </section>
+
+    <!-- SECCION 2: catalogo -->
+    <section id="seccion-catalogo">
+      <h2>Productos disponibles</h2>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th></th></tr>
+          </thead>
+          <tbody id="tabla-productos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCION 3: carrito -->
+    <section id="seccion-carrito">
+      <h2>Carrito de compras</h2>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Producto</th><th>Cantidad</th><th>Subtotal</th><th></th></tr>
+          </thead>
+          <tbody id="tabla-carrito"></tbody>
+        </table>
+      </div>
+      <p id="carrito-vacio" class="vacio">El carrito está vacío. Agregá productos desde la lista.</p>
+    </section>
+
+    <!-- SECCION 4: descuentos y totales -->
+    <section id="seccion-totales">
+      <h2>Descuentos y totales</h2>
+      <div class="opciones">
+        <label for="cliente">Cliente (opcional)
+          <input type="text" id="cliente" placeholder="Nombre del cliente">
+        </label>
+        <label for="pago">Forma de pago
+          <select id="pago">
+            <option value="contado">Contado</option>
+            <option value="tarjeta">Tarjeta</option>
+            <option value="transferencia">Transferencia</option>
+          </select>
+        </label>
+        <label class="check" for="frecuente">
+          <input type="checkbox" id="frecuente"> Cliente frecuente
+        </label>
+      </div>
+      <dl id="resumen">
+        <dt>Subtotal</dt><dd id="res-subtotal">$0,00</dd>
+        <dt>Descuentos</dt><dd id="res-descuento">-$0,00</dd>
+        <dt>IVA (21%)</dt><dd id="res-iva">$0,00</dd>
+        <dt class="total">Total final</dt><dd id="res-total" class="total">$0,00</dd>
+      </dl>
+      <ul id="lista-descuentos"></ul>
+      <button type="button" id="btn-finalizar" class="btn btn-verde">Finalizar venta</button>
+    </section>
+
+    <!-- SECCION 5: ticket -->
+    <section id="seccion-ticket" class="oculto">
+      <h2>Ticket de venta</h2>
+      <div id="ticket"></div>
+
+      <!-- Formulario que envía la venta a PHP (se completa desde app.js) -->
+      <form id="form-servidor" action="procesar_venta.php" method="POST" target="_blank">
+        <input type="hidden" name="numero" id="srv-numero">
+        <input type="hidden" name="fecha" id="srv-fecha">
+        <input type="hidden" name="hora" id="srv-hora">
+        <input type="hidden" name="cliente" id="srv-cliente">
+        <input type="hidden" name="pago" id="srv-pago">
+        <input type="hidden" name="frecuente" id="srv-frecuente">
+        <input type="hidden" name="total" id="srv-total">
+        <input type="hidden" name="items" id="srv-items">
+        <button type="submit" id="btn-servidor" class="btn btn-verde">Confirmar en el servidor (PHP)</button>
+      </form>
+
+      <div class="botones">
+        <button type="button" id="btn-imprimir" class="btn btn-cyan">Imprimir ticket</button>
+        <button type="button" id="btn-nueva" class="btn btn-morado">Nueva venta</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Desarrollado por Bautista Gamallo · 7mo 5ta · EET N°1 Coronel Brandsen · 2026</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
