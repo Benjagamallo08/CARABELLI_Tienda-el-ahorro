@@ -40,9 +40,9 @@ ejercicio_tuapellido/
 Instrucciones de uso
 Instalación
 Instalar XAMPP (incluye PHP y Apache).
-Copiar la carpeta ejercicio_tuapellido dentro de C:\xampp\htdocs\.
+Copiar la carpeta (del repositorio) dentro de C:\xampp\htdocs\.
 Abrir el panel de XAMPP e iniciar Apache.
-Abrir en el navegador: http://localhost/ejercicio_tuapellido/index.html
+Abrir en el navegador: http://localhost/(carpeta del repositorio)/index.html
 
 Sin XAMPP se puede abrir index.html con doble clic y todo funciona (productos, carrito, descuentos y ticket), excepto el botón que envía la venta a PHP.
 
